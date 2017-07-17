@@ -17,7 +17,8 @@ Voor nu bestaande uit
 * de WiFi antennes gekoppeld aan de Athereos stick,
 * de Uberstick
 * een GPS antenne.
-<div><p></div>
+
+
 Middels USB is het S-blok te koppelen aan het P-blok (of eventueel direct aansluiten op een normale computer). 
 Omdat de sensoren op afstand zitten zou de interferentie minder moeten zijn. Ook is het eenvoudiger om de antennes gericht te maken zodat op basis van SNR naar een signaal ‘toe gelopen’ kan worden. Een ander voordeel is dat het sensor blok makkelijker in moeilijk bereikbare plaatsen (b.v. gaten waar de zon nooit schijnt) te duwen is.
 
@@ -26,7 +27,8 @@ Omdat de sensoren op afstand zitten zou de interferentie minder moeten zijn. Ook
 
 ## P(rocessing)-blok:
 Centraal een Beaglebone Black, een al wat ouder bordje met een ARM Cortex-A8 cpu, een EMMC, sdkaart slot, een ethernet poort en twee USB 2.0 aansluitingen.  
-Hieraan met duckt-tape  (http://mentalfloss.com/article/52151/it-duck-tape-or-duct-tape) bevestigd een powered USB 2.0 hub en een U-Blox unit. Enige externe afhankelijkheid is een 5V voeding met genoeg vermogen voor alle accessoires.
+Hieraan met duckt-tape  (http://mentalfloss.com/article/52151/it-duck-tape-or-duct-tape) bevestigd een powered USB 2.0 hub en een U-Blox unit.
+
 <a href="url"><img src="https://wiki.catnipderby.nl/img/3.JPG" align="left" width="400" ></a>
 
 Op de Beaglebone draait Debian voor ARM, met als hoofdapplicatie Kismet. Kismet gebruikt de ubertooth en de spectools (spectrum analyser) plugins. Via GPSD wordt de locatie gekoppeld aan de meting.
@@ -35,6 +37,7 @@ De volgende signalen worden nu opgepikt:
 * WiFi (2.4 / 5 GHz)
 * Bluetooth (inc. BTLE)
 
+De enige externe afhankelijkheid is een 5V voeding met genoeg vermogen voor alle accessoires.
 Er kan verbinding gemaakt worden via ethernet (kabel) of usb  over TCP/IP.
 <a href="url"><img src="https://wiki.catnipderby.nl/img/5.JPG" align="right" width="400" ></a>
 
