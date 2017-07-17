@@ -5,8 +5,9 @@ Na een paar uurtjes experimenteren met een Ubertooth dongle gecombineerd met een
 Zoals waarschijnlijk wel bekend is de selfie-stick het perfecte middel om jezelf voor schut te zetten.
 
 De Uber-stick breidt de al aanwezige mogelijkheden van de selfie-stick wat uit, hieronder de beschrijving:
-(Tux op de foto is niet een daadwerkelijke operator maar bewaakt het IP):
-<a href="url"><img src="https://wiki.catnipderby.nl/img/10.JPG" align="left" width="400" ></a>
+
+_(Tux op de foto is niet een daadwerkelijke operator maar bewaakt het IP)_:
+<div><a href="url"><img src="https://wiki.catnipderby.nl/img/10.JPG" align="left" width="400" ></a></div>
 
 
 Voor het gemak heb ik het geheel verdeeld in twee componenten: het P-blok en het S-blok.
@@ -16,7 +17,7 @@ Voor nu bestaande uit
 * de WiFi antennes gekoppeld aan de Athereos stick,
 * de Uberstick
 * een GPS antenne.
-
+<div><p></div>
 Middels USB is het S-blok te koppelen aan het P-blok (of eventueel direct aansluiten op een normale computer). 
 Omdat de sensoren op afstand zitten zou de interferentie minder moeten zijn. Ook is het eenvoudiger om de antennes gericht te maken zodat op basis van SNR naar een signaal ‘toe gelopen’ kan worden. Een ander voordeel is dat het sensor blok makkelijker in moeilijk bereikbare plaatsen (b.v. gaten waar de zon nooit schijnt) te duwen is.
 
@@ -31,13 +32,12 @@ Hieraan met duckt-tape  (http://mentalfloss.com/article/52151/it-duck-tape-or-du
 Op de Beaglebone draait Debian voor ARM, met als hoofdapplicatie Kismet. Kismet gebruikt de ubertooth en de spectools (spectrum analyser) plugins. Via GPSD wordt de locatie gekoppeld aan de meting.
 
 De volgende signalen worden nu opgepikt:
-– WiFi (2.4 / 5 GHz)
-– Bluetooth (inc. BTLE)
+* WiFi (2.4 / 5 GHz)
+* Bluetooth (inc. BTLE)
 
 Er kan verbinding gemaakt worden via ethernet (kabel) of usb  over TCP/IP.
 <a href="url"><img src="https://wiki.catnipderby.nl/img/5.JPG" align="right" width="400" ></a>
 
-<p>
 
 ## Gebruik:
 De uberstick kent twee operatie-modi: automatisch en interactief.
@@ -53,8 +53,9 @@ Via het netwerk (ethernet of usb) wordt ingelogd en de Tmux sessie overgenomen. 
 
 Achteraf of tussendoor kunnen alle verzamelde bestanden overgehaald worden met een webbrowser of offline door ze van de sdkaart te kopieren. Naast de ruwe captures maakt een script elk interval van de aanwezige bestanden een kml bestand. Dit kan direct in een GIS (of simpelweg Google Earth) geladen worden om de metingen visueel weer te geven.
 
+
 ## Kosten:
-Deze setup is redelijk goedkoop, en kan nog goedkoper door ipv de ubertooth een generieke bluetooth dongle te gebruiken. De beaglebone kan ook vervangen worden door een Raspberry Pi. Voor rond de 100Eur moet zo een compleet scan-platform te realiseren zijn.
+Deze setup is redelijk goedkoop, en kan nog goedkoper door ipv de ubertooth een generieke bluetooth dongle te gebruiken. De beaglebone kan ook vervangen worden door een Raspberry Pi. Voor rond de €100,- moet zo een compleet scan-platform te realiseren zijn.
 
 <a href="url"><img src="https://wiki.catnipderby.nl/img/1.JPG" align="left" width="400" ></a>
 <a href="url"><img src="https://wiki.catnipderby.nl/img/9.JPG" align="left" width="400" ></a>
