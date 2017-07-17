@@ -56,3 +56,4 @@ Achteraf of tussendoor kunnen alle verzamelde bestanden overgehaald worden met e
 Deze setup is redelijk goedkoop, en kan nog goedkoper door ipv de ubertooth een generieke bluetooth dongle te gebruiken. De beaglebone kan ook vervangen worden door een Raspberry Pi. Voor rond de 100Eur moet zo een compleet scan-platform te realiseren zijn.
 
 <a href="url"><img src="https://wiki.catnipderby.nl/img/1.JPG" align="left" height="400" width="400" ></a>
+<a href="url"><img src="https://wiki.catnipderby.nl/img/9.JPG" align="left" height="400" width="400" ></a>
