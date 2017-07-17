@@ -5,7 +5,8 @@ Na een paar uurtjes experimenteren met een Ubertooth dongle gecombineerd met een
 Zoals waarschijnlijk wel bekend is de selfie-stick het perfecte middel om jezelf voor schut te zetten.
 
 De Uber-stick breidt de al aanwezige mogelijkheden van de selfie-stick wat uit, hieronder de beschrijving:
-
+(Tux op de foto is niet een daadwerkelijke operator maar bewaakt het IP):
+<a href="url"><img src="https://wiki.catnipderby.nl/img/10.JPG" align="left" height="400" width="400" ></a>
 <a href="url"><img src="https://wiki.catnipderby.nl/img/4.JPG" align="left" height="400" width="400" ></a>
 
 Voor het gemak heb ik het geheel verdeeld in twee componenten: het P-blok en het S-blok.
