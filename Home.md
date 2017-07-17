@@ -2,7 +2,7 @@
 
 Na een paar uurtjes experimenteren met een Ubertooth dongle gecombineerd met een WiFi signaal scan miste er toch nog wat. Dus even verder prutsen om een ideetje uit te werken: De Uber-stick:
  
-Zoals waarschijnlijk wel bekend is de selfie-stick het perfecte middel om jezelf voor schut te zetten.
+Zoals waarschijnlijk wel bekend is de selfie-stick het ultieme middel om jezelf voor joker te zetten.
 
 De Uber-stick breidt de al aanwezige mogelijkheden van de selfie-stick wat uit, hieronder de beschrijving:
 
