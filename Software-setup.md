@@ -59,59 +59,64 @@ Kismet might be available as a package but, when using plugins, it's easier to b
 * cd in directory and configure:
     * `./configure --prefix=/usr/local --sysconfdir=/etc`
     * check output whether all dependencies are met and fix if required.
-    * `make && make plugins && make restricted-plugins`
-    * `make install`
-    * Install plugins (one or both options below):
-        * Global: `make plugins-install`
-        * For user: `make plugins-userinstall`
-    * Optional: 
-        * `make restricted-plugins-install`
-        * `make restricted-plugins-userinstall`
+* `make && make plugins && make restricted-plugins`
+* `make install`
+* Build and install plugins (one or both options below):
+    * Global: `make plugins-install`
+    * For user: `make plugins-userinstall`
+* Build and install optional plugins: 
+    * `make restricted-plugins-install`
+    * `make restricted-plugins-userinstall`
 
 ## Configuration ##
 Location of config file (if `--sysconfdir` was given during build process) is `/etc/kismet.conf`
-* Check capture interfaces:
+* Check and note capture interfaces:
     * `ip link` or `ifconfig`
-* Open file in editor: `vim /etc/kismet.conf`
+* Open config file in editor: `vim /etc/kismet.conf`
 * Verify values and add one or more capture sources and gps config:
-    * Capture source: `ncsource=<capture device>` e.g.: 
+* Capture source: `ncsource=<capture device>` e.g.: 
+
 ```
 ncsource=wlp0s20u9
 ncsource=ubertooth
 ```
 
-    * GPS config:
-        `gps=true
-         gpstype=gpsd
-         gpshost=localhost:2947`
-    * Log config:
-        `logtypes=gpsxml,netxml`
-        Optionally (for full capture dumps): `logtypes=gpsxml,netxml,pcapbtbb,pcap`
-
-    * optional manufacturers data (e.g. from Wireshark): `ouifile=/usr/share/wiureshark/manuf`
+* GPS config:
+```gps=true
+     gpstype=gpsd
+     gpshost=localhost:2947
+```
+* Log config:
+    `logtypes=gpsxml,netxml`
+    * Optionally (for full capture dumps): `logtypes=gpsxml,netxml,pcapbtbb,pcap`
+* optional manufacturers data (e.g. from Wireshark): `ouifile=/usr/share/wiureshark/manuf`
   
 
 # Ubertooth / libbtbb #
 ## General info ##
 * Project site: [greatscottgadgets](https://github.com/greatscottgadgets/ubertooth/wiki)
-* Git repo: [github](https://github.com/greatscottgadgets/ubertooth.git)
+* Git repo (uberooth): [github](https://github.com/greatscottgadgets/ubertooth.git)
+* Git repo (libbtbb): [github](https://github.com/greatscottgadgets/libbtbb.git)
 
 ## Building ##
 * Dependencies: cmake, libusb, libbluetooth libpcap python-numpy python-pyside, libbtbb
 * Download libbtbb and
 * Download source packages:
     * 2017-03-R2 release: 
-        `wget https://github.com/greatscottgadgets/ubertooth/releases/download/2017-03-R2/ubertooth-2017-03-R2.tar.xz`
-        `wget https://github.com/greatscottgadgets/libbtbb/archive/2017-03-R2.tar.gz -O libbtbb-2017-03-R2.tar.gz`
-* Build package (libbtbb):
-    * `tar xvzf libbtbb-2017-03-R2.tar.gz && cd `libbtbb-2017-03-R2.tar.gz`
+        * `wget https://github.com/greatscottgadgets/ubertooth/releases/download/2017-03-R2/ubertooth-2017-03-R2.tar.xz`
+        * `wget https://github.com/greatscottgadgets/libbtbb/archive/2017-03-R2.tar.gz -O libbtbb-2017-03-R2.tar.gz`
+* Verify hashes against origin at [github libbtbb](https://github.com/greatscottgadgets/libbtbb/releases) and [github ubertooth](https://github.com/greatscottgadgets/ubertooth/releases):
+    * `sha256sum ubertooth-2017-03-R2.tar.xz && sha256sum libbtbb-2017-03-R2.tar.gz`
+* Build package using cmake (libbtbb):
+    * `tar xvzf libbtbb-2017-03-R2.tar.gz && cd libbtbb-2017-03-R2.tar.gz`
     * `mkdir build && cd build && cmake ..`
     * `make && sudo make install
-* Build package (ubertooth):
+* Build package using cmake (ubertooth):
     * `tar xvJf ubertooth-2017-03-R2.tar.xz && cd ubertooth-2017-03-R2`
     * `mkdir build && cd build && cmake ..`
     * `make && sudo make install
 * Build Kismet plugin:
+    * Plugin can be build separately or with Kismet by linking in kismet source. Below the 'separate' build process. 
     * Change to plugin directory (`<ubertooth source>/host/kismet/plugin-ubertooth/`)
     * KIS_SRC_DIR=<kismet source directory> make
     * sudo KIS_SRC_DIR=<kismet source directory> make install
