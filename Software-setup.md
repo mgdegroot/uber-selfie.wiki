@@ -1,43 +1,49 @@
-## GPSD ##
-### General info ###
+# GPSD #
+## General info ##
 * Project site: [catb.org/gpsd/](http://www.catb.org/gpsd/)
 * Git repo: [git.savannah.gnu.org/cgit/gpsd.git](http://git.savannah.gnu.org/cgit/gpsd.git)
 
-### Installing ###
+## Installing ##
 Usually building from source is not necessary. Install using package manager of distro, e.g.:
 * Arch Linux: `pacman -S gpsd`
 * Debian (and derivatives like Ubuntu): `apt-get install gpsd gpsd-clients`
-### Building ###
+
+## Building ##
 * Get latest release from [savannah.gnu.org](http://download.savannah.gnu.org/releases/gpsd/), e.g. 
     * download: `wget http://download-mirror.savannah.gnu.org/releases/gpsd/gpsd-3.16.tar.gz`
+    * verify (See gnupg documentation for getting signatures and adding trust-levels): 
+        `wget http://download-mirror.savannah.gnu.org/releases/gpsd/gpsd-3.16.tar.gz.sig`
+        `gpg --verify gpsd-3.16.tar.gz.sig`
+        
     * extract: `tar xvzf gpsd-3.16.tar.gz && cd gpsd-<version>`
     * configure and build: `scons && scons install && scons udev-install`
-    * result should be under `/usr/local/`
+    * result binaries should be under `/usr/local/`
 
-### Configuring ###
+## Configuring ##
 (assumes Arch linux. Under debian config file could be `/etc/default/gpsd`)
 * Verify location of gps device (name depends on serial mode):
     * Could be `/dev/ttyUSB<number>` or `/dev/ttyACM<number>` (e.g. `/etc/ttyUSB0`)
-* Open file in editor: `vim /etc/gpsd`
+* Open file in editor (e.g. nano or vim): `vim /etc/gpsd`
 * Change so that it looks like this:
-`    START_DAEMON="true"
+```    START_DAEMON="true"
      GPSD_OPTIONS="-n"
      DEVICES="<gps device>"
      USBAUTO="true"
-`, where:
-`GPSD_OPTIONS="-n"`: Don't wait for fix
-`DEVICES="/dev/ttyACM0"`: The GPS device
+```
+* Where
+    * `GPSD_OPTIONS="-n"`: Don't wait for fix
+    * `DEVICES="/dev/ttyACM0"`: The GPS device
 * On a systemd distro enable and start the daemon:
     `systemctl enable gpsd && systemctl start gpsd`
 * Verify status and socket file:
     `systemctl status gpsd` and `stat /var/run/gspd.sock`
 
-## Kismet ##
-### General info ###
+# Kismet #
+## General info ##
 * Project site: [kismetwireless.net](https://www.kismetwireless.net/)
 * Git repo: [kismet.git](https://www.kismetwireless.net/git/kismet.git)
 
-### Building from source ###
+## Building from source ##
 Kismet might be available as a package but, when using plugins, it's easier to build from source so that plugins can be build against the correct kismet source tree.
 * Dependencies (including development headers):
     * libncurses, libcap, libpcap, libnm libnl-3 libdw, libsqlite3
@@ -52,20 +58,28 @@ Kismet might be available as a package but, when using plugins, it's easier to b
     * dev: `git clone https://www.kismetwireless.net/git/kismet.git`
 * cd in directory and configure:
     * `./configure --prefix=/usr/local --sysconfdir=/etc`
-    * check if all dependencies are met and fix if required.
+    * check output whether all dependencies are met and fix if required.
     * `make && make plugins && make restricted-plugins`
-    * `make install && make plugins-install && make plugins-userinstall`
-    * Optional: `make restricted-plugins-install && make restricted-plugins-userinstall`
+    * `make install`
+    * Install plugins (one or both options below):
+        * Global: `make plugins-install`
+        * For user: `make plugins-userinstall`
+    * Optional: 
+        * `make restricted-plugins-install`
+        * `make restricted-plugins-userinstall`
 
-### Configuration ###
-Location of config file (if --sysconfdir was given during build process) is `/etc/kismet.conf`
+## Configuration ##
+Location of config file (if `--sysconfdir` was given during build process) is `/etc/kismet.conf`
 * Check capture interfaces:
     * `ip link` or `ifconfig`
 * Open file in editor: `vim /etc/kismet.conf`
 * Verify values and add one or more capture sources and gps config:
     * Capture source: `ncsource=<capture device>` e.g.: 
-        * `ncsource=wlp0s20u9`
-        * `ncsource=ubertooth`
+```
+ncsource=wlp0s20u9
+ncsource=ubertooth
+```
+
     * GPS config:
         `gps=true
          gpstype=gpsd
@@ -77,12 +91,12 @@ Location of config file (if --sysconfdir was given during build process) is `/et
     * optional manufacturers data (e.g. from Wireshark): `ouifile=/usr/share/wiureshark/manuf`
   
 
-## Ubertooth / libbtbb ##
-### General info ###
+# Ubertooth / libbtbb #
+## General info ##
 * Project site: [greatscottgadgets](https://github.com/greatscottgadgets/ubertooth/wiki)
 * Git repo: [github](https://github.com/greatscottgadgets/ubertooth.git)
 
-### Building ###
+## Building ##
 * Dependencies: cmake, libusb, libbluetooth libpcap python-numpy python-pyside, libbtbb
 * Download libbtbb and
 * Download source packages:
@@ -104,6 +118,4 @@ Location of config file (if --sysconfdir was given during build process) is `/et
     * KIS_SRC_DIR=<kismet source directory> make userinstall
 
 If all steps completed successfully the ubertooth is available in Kismet as capture source 'ubertooth'. PCap logging is available as logtype 'pcapbtbb' (`logtypes=...,pcapbtbb).
-
-
 
