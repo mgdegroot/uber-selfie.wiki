@@ -28,9 +28,9 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
     * remove SD card and reboot (powercycle) when done
 * Blue leds should flash when active.
 
-* Check if USB networking comes up and recheck SD card if not.
+* Check whether USB networking comes up. Recheck SD card preparation steps above if not.  
     `ip link`  
-    If all is working a network interface with `192.168.7.1` should appear.
+    If all is working a network interface with `192.168.7.1` (or `.6.1`) will be available.
 * SSH into host (user `debian`, password `temppwd`) to add a new user and remove default user:  
     ```bash
     ssh debian@192.168.1.2
@@ -43,13 +43,13 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
 * (optional) Authorize host using `ssh-copy-id sniffer@192.168.7.2` so that no password is needed.
 * SSH in again:
     ```bash
-    ssh sniffer@192.168.1.2
+    ssh sniffer@192.168.7.2
     sudo su
     deluser debian
     ```
 * (optional) remove password requirement for `sudo`:  
     `sudoedit /etc/sudoers`  
-    add line: `%sudo   ALL=NOPASSWD: ALL`  
+    add line: `%wheel   ALL=NOPASSWD: ALL`  
     (make sure nothing below this line overrides it)
 
 [Kismet release](https://www.kismetwireless.net/download.shtml)
