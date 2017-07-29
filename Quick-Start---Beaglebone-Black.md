@@ -1,8 +1,9 @@
 Make a 8GB SD card available, but make sure it's not mounted. Get devicename via `dmesg | tail` or simply look in `/dev/` pseudo filesystem for a mmcblk device.  
-If it is the only card inserted it should be `/dev/mmcblk0`. ********Get this wrong and you'll probably be at least a little bit annoyed at some point later on...  
+If it is the only card inserted it should be `/dev/mmcblk0`.  
+********Get this wrong and you'll probably be at least a little bit annoyed at some point later on...  
 Do not copy and paste before verifying the correct device.********
 
-* Get the software (newest stable versions at 2017-07-29)
+* Get the OS (newest stable versions at 2017-07-29)  
 [Debian for beaglebone  black](http://beagleboard.org/latest-images)
 
 ```bash
@@ -22,8 +23,10 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
         sed -i '#cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh/cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh/' /mnt/mmc_p1/boot/uEnv.txt 
         ```
 * Place SD card in Beaglebone and plug in USB cable from computer
-    * (if this is EMMC install phase give it some time to complete and remove SD cart when done)
-    * Blue leds should flash when active.
+* In case of EMMC install:
+    * give it some time to complete the flashing
+    * remove SD card and reboot (powercycle) when done
+* Blue leds should flash when active.
 
 * Check if USB networking comes up and recheck SD card if not.
     `ip link`  
