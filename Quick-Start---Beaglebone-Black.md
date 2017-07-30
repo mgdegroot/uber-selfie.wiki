@@ -147,5 +147,9 @@ After successfully completing above steps kismet and ubertooth binaries are avai
 
 # Session configuration
 To enable automated running and collecting some configuration needs to be done. 
+* tmux config
+* tmux systemd service file
+* kismet session setup script
+* kismet systemd service file
 TODO: describe steps 
 ```
