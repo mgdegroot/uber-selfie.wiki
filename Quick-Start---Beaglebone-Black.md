@@ -1,3 +1,4 @@
+# Operating system #
 Make a 8GB SD card available, but make sure it's not mounted. Get devicename via `dmesg | tail` or simply look in `/dev/` pseudo filesystem for a mmcblk device.  
 If it is the only card inserted it should be `/dev/mmcblk0`.  
 ********Get this wrong and you'll probably be at least a little bit annoyed at some point later on...  
@@ -26,7 +27,7 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
 * In case of EMMC install:
     * give it some time to complete the flashing
     * remove SD card and reboot (powercycle) when done
-* Blue leds should flash when active.
+* Blue led 'user D2' should flash when active.
 
 * Check whether USB networking comes up. Recheck SD card preparation steps above if not.  
     `ip link`  
@@ -52,13 +53,99 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
     add line: `%wheel   ALL=NOPASSWD: ALL`  
     (make sure nothing below this line overrides it)
 
-[Kismet release](https://www.kismetwireless.net/download.shtml)
+# Applications #
+Perform the following steps on the beaglebone as user 'sniffer'. Since space on the EMMC storage is limited it might be useful to prepare a 'working' area on the SD card:
+* TODO: describe steps using parted / mkfs / fstab
 
-`wget https://www.kismetwireless.net/code/kismet-2016-07-R1.tar.xz`
+## Generic apps ##
+A set of essential apps for automated kismet operation:
+* `apt-get install tmux`  
 
-[Libbtbb](https://github.com/greatscottgadgets/libbtbb/releases/)
+A set of applications are sometimes useful to have available. Skip this if space is limited:
+* `apt-get install tcpdump tshark nmap`
+
+If available change to the 'work' area on the sd card before continuing.  
+```bash
+cd /mnt/work/
+mkdir -p src/releases/ && cd src/releases/
+```
+
+## Kismet ##
+
+* Download [Kismet release](https://www.kismetwireless.net/download.shtml)  
+    `wget https://www.kismetwireless.net/code/kismet-2016-07-R1.tar.xz`
+* Steps to compile:  
+```bash
+tar xvJf kismet-2016-07-R1.tar.xz
+cd kismet-2016-07-R1
+./configure --prefix=/usr/local --sysconfdir=/etc
+```
+
+Output should be:
+```bash
+Configuration complete: 
+         Compiling for: linux-gnueabihf (armv7l)
+           C++ Library: stdc++
+   Installing as group: root
+    Man pages owned by: man
+       Installing into: /usr/local
+          Setuid group: kismet
+      Terminal Control: ncurses
+   Linux WEXT capture : yes
+   OSX/Darwin capture : n/a (only OSX/Darwin)
+   PCRE Regex Filters : yes
+          pcap capture: yes
+       airpcap control: n/a (only Cygwin/Win32)
+        PPI log format: yes
+LibCapability (enhanced
+   privilege dropping): no
+         Linux Netlink: yes (mac80211 VAP creation) - libnl-3.0 libnl-genl-3.0
+```
+If stuff is missing install applicable packages (pcre, pcap, etc). If all is ok continue with compile step (only one of 'install' or 'userinstall' is required):  
+```bash
+make
+sudo make install && make suid-install
+make plugins && make restricted-plugins
+sudo make plugins-install && make plugins-userinstall
+sudo make restricted-plugins-install && make restricted-plugins-userinstall
+ 
+```  
+After this step kismet will be available under `/usr/local/`. Next step is compiling ubertooth tools.
+
+## Ubertooth ##
+* Download [Libbtbb](https://github.com/greatscottgadgets/libbtbb/releases/)
 `wget https://github.com/greatscottgadgets/libbtbb/archive/2017-03-R2.tar.gz -O libbtbb-2017-03-R2.tar.gz`
-
-
-[Ubertooth](https://github.com/greatscottgadgets/ubertooth/releases)
+* Download [Ubertooth](https://github.com/greatscottgadgets/ubertooth/releases)
 `wget https://github.com/greatscottgadgets/ubertooth/releases/download/2017-03-R2/ubertooth-2017-03-R2.tar.xz`
+* Steps to compile and install `libbtbb` to /usr/local/lib:
+```bash
+tar xvzf libbtbb-2017-03-R2.tar.gz
+cd libbtbb-2017-03-R2
+mkdir build && cd build
+cmake ..
+make
+sudo make install
+```
+* Steps to compile and install ubertooth to /usr/local:
+```bash
+tar xvJf ubertooth-2017-03-R2.tar.xz
+cd ubertooth-2017-03-R2/host/
+mkdir build && cd build
+cmake ..
+make
+sudo make install
+```
+
+* Steps to compile and install ubertooth kismet plugin (use install or userinstall (or both)):
+```bash
+cd ubertooth-2017-03-R2/host/kismet/plugin-ubertooth/
+KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make
+sudo KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make install
+KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make userinstall
+
+After successfully completing above steps kismet and ubertooth binaries are available.
+
+# Session configuration
+To enable automated running and collecting some configuration needs to be done. 
+TODO: describe steps 
+```
