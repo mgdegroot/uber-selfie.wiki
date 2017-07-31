@@ -136,20 +136,38 @@ make
 sudo make install
 ```
 
-* Steps to compile and install ubertooth kismet plugin (use install or userinstall (or both)):
+* Steps to compile and install ubertooth kismet plugin (use install or userinstall (or both)):  
+
 ```bash
 cd ubertooth-2017-03-R2/host/kismet/plugin-ubertooth/
 KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make
 sudo KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make install
 KIS_SRC_DIR=/mnt/work/src/releases/kismet-2016-07-R1 make userinstall
+```
 
 After successfully completing above steps kismet and ubertooth binaries are available.
 
-# Session configuration
+# Session configuration #
 To enable automated running and collecting some configuration needs to be done. 
-* tmux config
-* tmux systemd service file
+* First install and configure tmux to run as a systemd daemon (**note that it is not advisable to run wget on an untrusted url with root...**):  
+
+```bash
+apt-get install tmux
+wget https://github.com/mgdegroot/uber-selfie/raw/master/config/tmux%40.service -O /etc/systemd/system/tmux@.service
+systemctl daemon-reload
+systemctl enable tmux@sniffer.service
+systemctl start tmux@sniffer.service
+```
+No errors should occur and a tmux session for user 'sniffer` should be running now, and will be running after a reboot.
+
+* Get and configure the kismet systemd service:  
+```
+wget https://raw.githubusercontent.com/mgdegroot/uber-selfie/master/config/kismet.service -O /etc/systemd/system/kismet.service
+systemctl daemon-reload
+systemctl enable kismet.service
+``` 
+The kismet daemon could be started already but it might be better to configure and verify it first, which is the next step.
+
 * kismet session setup script
 * kismet systemd service file
 TODO: describe steps 
-```
