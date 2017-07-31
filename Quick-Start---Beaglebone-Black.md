@@ -14,22 +14,23 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
 ```
 
 * Optionally install to EMMC (faster and more reliable)  
-  If you want it to be flashed to the EMMC storage follow these steps (as root):
-    * Mount SD boot partition and edit file `uEnv.txt` change  
+  If you want it to be flashed to the EMMC storage follow these steps (as root):  
+    * Mount SD boot partition and edit file `uEnv.txt`. 
+      Change  
     `#cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh` to
-    `cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh` with editor or sed:
+    `cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh` with an editor or sed:
     
         ```bash
         mkdir /mnt/mmc_p1 && mount /dev/mmcblk0p1 /mnt/mmc_p1
         sed -i '#cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh/cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh/' /mnt/mmc_p1/boot/uEnv.txt 
         ```
 * Place SD card in Beaglebone and plug in USB cable from computer
-* In case of EMMC install:
-    * give it some time to complete the flashing
-    * remove SD card and reboot (powercycle) when done
+* In case of EMMC install:  
+    * give it some time to complete the flashing.
+    * remove SD card and reboot (powercycle) when done.
 * Blue led 'user D2' should flash when active.
 
-* Check whether USB networking comes up. Recheck SD card preparation steps above if not.  
+* Check whether USB networking comes up. If not recheck / redo the SD card preparation steps.  
     `ip link`  
     If all is working a network interface with `192.168.7.1` (or `.6.1`) will be available.
 * SSH into host (user `debian`, password `temppwd`) to add a new user and remove default user:  
@@ -37,7 +38,7 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
     ssh debian@192.168.1.2
     sudo su
     adduser sniffer
-    usermod -aG wheel sniffer
+    usermod -aG wheel,kismet sniffer
     exit
     logout
     ```
@@ -55,6 +56,7 @@ dd if=bone-debian-8.7-iot-armhf-2017-03-19-4gb.img of=/dev/mmcblk0 bs=2M
 
 # Applications #
 Perform the following steps on the beaglebone as user 'sniffer'. Since space on the EMMC storage is limited it might be useful to prepare a 'working' area on the SD card:
+* Optional mount points to sd card: `/var`, `/tmp`, `/home`, `/mnt/work`
 * TODO: describe steps using parted / mkfs / fstab
 
 ## Generic apps ##
